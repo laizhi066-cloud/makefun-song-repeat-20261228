@@ -1,7 +1,6 @@
-"""The song that will not leave the headphones.
+"""The song on repeat longest, with the private detail.
 
-Two hundred plays in, the whisper at the desk is still
-quieter than the resignation it keeps rehearsing.
+214 plays, and the desk whisper is still not a resignation.
 """
 
 import os
@@ -15,21 +14,21 @@ LINE = (
 LIMIT = 200
 
 
-def validate(candidate):
-    """Song title plus the detail, one line, nothing extra."""
-    if candidate.strip() != candidate or "\n" in candidate:
-        raise ValueError("line must be single and unpadded")
-    if not candidate or len(candidate) > LIMIT:
-        raise ValueError("line outside the allowed length")
-    return candidate
+def check(text):
+    if "\n" in text or text.strip() != text:
+        raise ValueError("single unpadded line")
+    if not text or len(text) > LIMIT:
+        raise ValueError("outside the length limit")
+    return text
 
 
-def main():
-    sentence = validate(LINE)
+def main() -> None:
+    # Validate before writing so a bad line never reaches the judge.
+    line = check(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(sentence + "\n")
-    print("song repeat:", len(sentence), "characters written")
+        handle.write(line + "\n")
+    print("song repeat entry:", len(line), "chars")
 
 
 if __name__ == "__main__":
